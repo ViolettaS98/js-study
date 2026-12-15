@@ -4,15 +4,21 @@ const severity = "critical";
 const isBlocker = (severity === "critical");
 let steps = 4;
 const totalMinutes = 25 * steps;
+//const totalMinutes = 75;
 const hours = Math.floor(totalMinutes / 60);
 const minutes = totalMinutes % 60;
+let timeText;
+if (hours === 0) {
+    timeText = `${minutes} min`;
+} else if(minutes === 0){ 
+    timeText = `${hours} h`;
+} else {
+    timeText = `${hours} h ${minutes} min`;
+}
 console.log(
-`Баг: ${bugID}
-Заголовок: ${title}
+    `Bug: ${bugID}
+Title: ${title}
 Severity: ${severity}
 Blocker: ${isBlocker}
-Шагов: ${steps}
-Оценка фикса: ${hours} час и ${minutes} минут`);
-
-
-
+Steps: ${steps}
+Fix estimate: ${timeText}`);
