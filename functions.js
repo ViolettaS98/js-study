@@ -78,6 +78,6 @@ const reportTest = (testName, durationMs) => {
         return `${testName}: SLOW (${durationMs} ms)`
     }
     return `${testName}: OK (${durationMs} ms)`
-}
+};
 console.log(reportTest("Login test", 5000)); // expected: Login test: SLOW (5000 ms)
 console.log(reportTest("Search test", 800)); // expected: Search test: OK (800 ms)
